@@ -206,6 +206,11 @@ IRType* getMatrixElementType(IRType* type);
 bool isResourceType(IRType* type);
 bool isOpaqueType(IRType* type, IRType** outLeafOpaqueHandleType);
 
+// True if `type` is an opaque handle type whose values live as SSA image/sampler
+// operands (textures and sampler states), so a debug variable for it needs no
+// backing storage: a DebugValue can bind the SSA value directly.
+bool isOpaqueHandleType(IRType* type);
+
 // True if `type` (after unwrapping attributed types) is a texture or a sampler-state-family type,
 // i.e. one the `spvBindlessTextureNV` descriptor-handle-to-resource conversion can produce. This is
 // also the set of `DescriptorHandle` element types that are represented as `uint64` under that

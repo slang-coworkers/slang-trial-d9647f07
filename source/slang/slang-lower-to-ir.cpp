@@ -12092,8 +12092,12 @@ struct DeclLoweringVisitor : DeclVisitor<DeclLoweringVisitor, LoweredValInfo>
                 // For debug builds, still create debug information for let variables
                 // even though we're not creating an actual variable
                 // Requires Standard level or higher for variable debug info
+                // An opaque handle (texture/sampler) has no storage, but its SSA
+                // value can still be bound to a DebugLocalVariable directly.
                 if (context->debugInfoLevel >= DebugInfoLevel::Standard && decl->loc.isValid() &&
-                    context->shared->debugValueContext.isDebuggableType(initVal.val->getDataType()))
+                    (context->shared->debugValueContext.isDebuggableType(
+                         initVal.val->getDataType()) ||
+                     isOpaqueHandleType(initVal.val->getDataType())))
                 {
                     // Create a debug variable for this let declaration
                     auto builder = context->irBuilder;

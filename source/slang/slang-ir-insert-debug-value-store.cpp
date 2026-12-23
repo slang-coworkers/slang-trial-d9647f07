@@ -134,7 +134,7 @@ void DebugValueStoreContext::insertDebugValueStore(IRFunc* func)
             isRefParam = true;
             paramType = ptrType->getValueType();
         }
-        if (!isDebuggableType(paramType))
+        if (!isDebuggableType(paramType) && !isOpaqueHandleType(paramType))
             continue;
         auto debugVar = builder.emitDebugVar(
             paramType,
@@ -189,7 +189,7 @@ void DebugValueStoreContext::insertDebugValueStore(IRFunc* func)
                 {
                     auto varType = tryGetPointedToType(&builder, varInst->getDataType());
                     builder.setInsertBefore(varInst);
-                    if (!isDebuggableType(varType))
+                    if (!isDebuggableType(varType) && !isOpaqueHandleType(varType))
                         continue;
                     auto debugVar = builder.emitDebugVar(
                         varType,
