@@ -353,6 +353,12 @@ bool isScalarOrVectorType(IRInst* type)
     }
 }
 
+bool isOpaqueHandleType(IRType* type)
+{
+    type = (IRType*)unwrapAttributedType(type);
+    return as<IRTextureTypeBase>(type) || as<IRSamplerStateTypeBase>(type);
+}
+
 bool isSimpleDataType(IRType* type)
 {
     type = (IRType*)unwrapAttributedType(type);

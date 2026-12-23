@@ -2344,8 +2344,10 @@ struct SPIRVLegalizationContext : public SourceEmitterBase
             return;
         }
 
-        // Unsupported type, remove the DebugValue.
-        if (!isSimpleDataType(valueType))
+        // Unsupported type, remove the DebugValue. Opaque handles are the
+        // exception: they have no storage, so their DebugValue binds the SSA
+        // value to the DebugLocalVariable directly and must survive.
+        if (!isSimpleDataType(valueType) && !isOpaqueHandleType(valueType))
             inst->removeAndDeallocate();
     }
 
